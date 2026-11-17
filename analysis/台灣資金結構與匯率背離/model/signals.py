@@ -39,6 +39,10 @@ def jpy_short_share(idx, weeks):
 
 def compute_surge(d: pd.DataFrame, R=None) -> pd.DataFrame:
     R = R or load_rules(); S = R["surge"]
+    # 紐約收盤晚於台北收盤：台北 t 日只能看到紐約 t-1 日收盤（stage1 殘差回歸同日對齊，不受影響）
+    d = d.copy()
+    for c in ("dxy_d", "nasdaq_d", "sox_d"):
+        d[c] = d[c].shift(1)
     out = pd.DataFrame(index=d.index)
     lp = np.log(d["usdtwd"])
     # --- 存量條件（各自分位，不合成）---

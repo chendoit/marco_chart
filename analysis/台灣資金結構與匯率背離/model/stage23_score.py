@@ -9,11 +9,14 @@ import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent
 MD = HERE / "data"; RP = HERE / "reports"; RP.mkdir(exist_ok=True)
 ROOT = HERE.parent
-NON_USD_SHARE = 0.30    # 外匯存底非美元資產比重的粗估（假設，非資料）
-BUF_K = 1.0             # 緩衝係數斜率（不擬合，先取 1）
+from signals import load_rules
+_R = load_rules()["score"]
+NON_USD_SHARE = _R["non_usd_reserve_share"]   # 外匯存底非美元資產比重的粗估（假設，非資料）
+BUF_K = _R["buffer_slope"]                    # 緩衝係數斜率（不擬合）
+Z_W, Z_MP = _R["z_window_months"], _R["z_min_months"]
 
 
-def z36(s, w=36, mp=24):
+def z36(s, w=Z_W, mp=Z_MP):
     m = s.rolling(w, min_periods=mp).mean().shift(1)    # 只用過去：視窗不含當月，避免當月自己拉動基準
     sd = s.rolling(w, min_periods=mp).std().shift(1)
     return ((s - m) / sd).clip(-3, 3)
@@ -83,7 +86,11 @@ def build():
     F["score_norate"] = score([F.f_fii, F.f_energy, F.f_settle_new, F.f_struct])   # 無利差，樣本可回到 2018
 
     # 階段 3：央行吸收與緩衝
-    res = mon["tw_fx_reserves_usd_m"]
+    # 存底依「觀測期」對齊月底（panel_monthly 帶 7 天公布延遲，月底取到的是上月值，會與當月匯率錯位）。
+    # pressure 是事後診斷指標，不進預測，故可用觀測期對齊。
+    ro = obs[obs.series == "tw_fx_reserves_usd_m"].copy()
+    ro["me"] = ro["date"] + pd.offsets.MonthEnd(0)
+    res = ro.drop_duplicates("me", keep="last").set_index("me")["value"].sort_index().reindex(idx)
     dxy_m = mon["dxy_d"].pct_change()
     val = -NON_USD_SHARE * dxy_m * res.shift(1)               # DXY 跌 → 非美元資產評價上升
     d_res_adj = (res.diff() - val) / res.shift(1) * 100
@@ -91,7 +98,9 @@ def build():
     F["usdtwd_chg_pct"] = np.log(mon["usdtwd"]).diff() * 100
     F["reserve_chg_adj_pct"] = d_res_adj
     ncd = mon["tw_cbc_ncd_balance_twd_m"]
-    peak = ncd.where(ncd.index.year == 2021).max()
+    # 高點只用當時已知：2021 年底前取累計最大值，2022 起固定為 2021 高點（2022 時已知）
+    peak21 = ncd.where(ncd.index.year <= 2021).max()
+    peak = ncd.expanding().max().where(ncd.index.year <= 2021, peak21)
     F["ncd_ratio"] = ncd / peak
     F["buffer_mult"] = 1 + BUF_K * (1 - F["ncd_ratio"]).clip(0, 1)
     for c in ["score", "score_noasia", "score_oldden", "score_norate"]:
@@ -107,6 +116,10 @@ def build():
         F[f"fut{h}_resid"] = fr.reindex(idx, method="ffill")
         F[f"fut{h}_total"] = ft.reindex(idx, method="ffill")
         # 若尚未走完 h 日，shift(-h) 為 NaN，自然剔除
+    # 標籤實現日：月底後第 60 個交易日（回測只能在實現日之後使用該標籤）
+    tdx = daily.index
+    pos = tdx.searchsorted(idx, side="right") - 1
+    F["realized60"] = [tdx[p + 60] if 0 <= p and p + 60 < len(tdx) else pd.NaT for p in pos]
     past = (r_cum - r_cum.shift(20)); F["past20_resid"] = past.reindex(idx, method="ffill")
     return F, mon
 

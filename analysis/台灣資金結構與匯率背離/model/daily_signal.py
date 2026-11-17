@@ -33,14 +33,15 @@ def main():
     R = load_rules(); d = load_daily()
     date = pd.Timestamp(a.date) if a.date else d.index.max()
     d = d.loc[:date]; date = d.index.max()
-    F = pd.read_csv(MD / "monthly_score.csv", parse_dates=["date"], index_col="date")
+    F = pd.read_csv(MD / "monthly_score.csv", parse_dates=["date", "realized60"], index_col="date")
     obs = pd.read_csv(MD / "panel_obs.csv", parse_dates=["date", "avail"])
 
     # 月頻因子：取「已完整的最後一個月底」；外資因子改用每日更新的近 21 日累計
     last_me = F.index[F.index <= date - pd.Timedelta(days=1)].max()
     row = F.loc[last_me]
     S = R["score"]
-    f = d["fii_net_twd_daily"].fillna(0)
+    f = d["fii_net_twd_daily"].dropna()        # 只用有外資資料的交易日，缺值不補 0
+    fii_last = f.index.max()
     roll = -f.rolling(S["daily_fii_window_days"]).sum()
     hist = roll.iloc[-S["daily_fii_z_days"] - 1:-1]
     z_fii = float(np.clip((roll.iloc[-1] - hist.mean()) / hist.std(), -3, 3))
@@ -51,9 +52,7 @@ def main():
     mult = row.buffer_mult
     score_buf = score * mult if score > 0 else score
     # 機率：用最近月底以前、已實現的標籤；桶用今日分數
-    F2 = F.copy(); F2.loc[date, ["score_buf"]] = score_buf    # 讓 walk 能為今日算桶
     p = {s: np.nan for s in STATES}
-    lab_hist = F.dropna(subset=["fut20_total", "fut60_total"]).copy()
     if pd.notna(score_buf):
         tmp = F.copy(); tmp.loc[date] = np.nan; tmp.loc[date, "score_buf"] = score_buf
         tmp.loc[date, ["fut20_total", "fut60_total"]] = 0.0     # 佔位，只為通過 dropna；標籤不被使用
@@ -70,7 +69,7 @@ def main():
         if pd.notna(p_alert) and pd.notna(p["急升"]):
             rest = 1 - p["急升"]; p = {s: (p[s] * (1 - p_alert) / rest if s != "急升" else p_alert) for s in STATES}
     top = sorted(ok.items(), key=lambda kv: -abs(kv[1]))[:2]
-    fresh = {}
+    fresh = {"外資日資料": str(fii_last.date())}
     for nm, sname in FRESH.items():
         g = obs[(obs.series == sname) & (obs.avail <= date)]
         fresh[nm] = str(g.date.max().date())[:7] if len(g) else "無"

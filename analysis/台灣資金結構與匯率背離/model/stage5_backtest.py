@@ -32,7 +32,10 @@ def walk(F, sc, R, start):
     lab = F[["fut20_total", "fut60_total"]].dropna().apply(lambda r: label_row(r, R), axis=1)
     rows = []
     for t in d.index:
-        known = lab[lab.index <= t - pd.DateOffset(months=3)]
+        if "realized60" in F.columns:
+            known = lab[(F.loc[lab.index, "realized60"] <= t).values]   # 以實現日判斷，不用日曆月近似
+        else:
+            known = lab[lab.index <= t - pd.DateOffset(days=95)]
         known = known[known.index >= F[sc].dropna().index.min()]   # 與分數同樣本
         if len(known) < MIN_HIST:
             continue
@@ -47,6 +50,9 @@ def walk(F, sc, R, start):
             continue
         rows.append(dict(date=t, bucket=b, **{f"p_{s}": p[i] for i, s in enumerate(STATES)},
                          **{f"b_{s}": base[i] for i, s in enumerate(STATES)}, actual=actual, n_hist=len(known)))
+    cols = ["date", "bucket"] + [f"p_{s}" for s in STATES] + [f"b_{s}" for s in STATES] + ["actual", "n_hist"]
+    if not rows:
+        return pd.DataFrame(columns=cols).set_index("date")
     return pd.DataFrame(rows).set_index("date")
 
 
@@ -62,7 +68,7 @@ def score_table(w):
 
 def main():
     R = load_rules()
-    F = pd.read_csv(MD / "monthly_score.csv", parse_dates=["date"], index_col="date")
+    F = pd.read_csv(MD / "monthly_score.csv", parse_dates=["date", "realized60"], index_col="date")
     d = load_daily()
     sg = pd.read_csv(MD / "surge_daily.csv", parse_dates=["date"], index_col="date")
     L = ["# 階段 5 結果：逐月回測、基準比較與事件\n",
@@ -125,7 +131,7 @@ def main():
                 L.append(f"- 三狀態機率（{sc}）：" + "、".join(f"{st} {x['p_'+st]:.0%}" for st in STATES) + f"；實際：{x.actual}")
         a = sg.loc[t - pd.Timedelta(days=7):t]
         L.append(f"- 月底前一週急升預警 level：{int(a.level.max())}；觸發項目：{a.trig_which.iloc[-1] or '—'}")
-        fp = lp.shift(-20).loc[t] - lp.loc[t] if t in lp.index else np.nan
+        fp = F.at[t, "fut20_total"] if t in F.index else np.nan
         L.append(f"- 之後 20 日 USD/TWD 變動：{fp*100:+.1f}%\n" if pd.notna(fp) else "- 之後 20 日：尚未走完\n")
 
     # 4) 因子貢獻拆解（回測期內）

@@ -1,0 +1,46 @@
+# 台幣預測機制規則與門檻。門檻為先驗設定，沒有對回測結果調參（急升事件只有個位數，調了就是過擬合）。
+# 修改後請重跑 stage4_surge.py / stage5_backtest.py，並在 reports/ 結果 WN 註明變更。
+
+horizons: [20, 60]
+
+states:
+  drift_60d_up_pct: 1.5      # 緩貶：60 日 USD/TWD 上升超過
+  surge_20d_down_pct: 3.0    # 急升：20 日 USD/TWD 下降超過
+
+score:
+  z_window_months: 36
+  z_min_months: 24
+  non_usd_reserve_share: 0.30   # 外匯存底非美元比重（假設）
+  buffer_slope: 1.0             # NCD 緩衝：mult = 1 + slope * (1 - NCD/2021高點)，只放大正分數
+  daily_fii_window_days: 21     # 每日分數中的外資因子：近 21 日累計賣超
+  daily_fii_z_days: 756         # 與過去 3 年的 21 日累計分布比較
+
+surge:
+  pct_window_days: 1260         # 存量分位：滾動 5 年，只用過去
+  pct_min_days: 500
+  stock_high_pct: 0.80          # 存量任一項 >= 80 分位即成立
+  # 觸發門檻（任兩項、至少一項匯率端）
+  fx_triggers:
+    dxy_20d_drop_pct: 2.0           # DXY 20 日跌幅 >= 2%
+    spread_20d_shrink_pp: 0.25      # (美2年 - 台1年NCD標售) 20 日縮小 >= 0.25 個百分點
+    twd_5d_appreciation_pct: 1.5    # 台幣 5 日升幅 >= 1.5%
+  asset_triggers:
+    nasdaq_20d_drop_pct: 8.0
+    sox_20d_drop_pct: 12.0
+    jpy_5d_appreciation_pct: 2.5    # USD/JPY 5 日跌幅
+    jpy_20d_appreciation_pct: 4.0
+  upgrade:
+    vol_low_pct: 0.20               # 60 日實現波動率 <= 20 分位 → 升一級
+    jpy_short_high_pct: 0.80        # 日圓 CFTC 非商業空頭占比 3 年分位 >= 80% → 升一級
+    jpy_short_window_weeks: 156
+  max_level: 3
+  level_names: {0: 無, 1: 急升預警, 2: 急升預警（強）, 3: 急升預警（最強）}
+
+events:
+  lookahead_trading_days: 10
+  # 會議日期：Fed FOMC 為聯準會公告日程；央行理監事會為依「每季第三個週四」的推估，需每年對照央行官網確認。
+  fomc: ["2026-12-09", "2027-01-27", "2027-03-17", "2027-04-28", "2027-06-16", "2027-07-28", "2027-09-15", "2027-10-27", "2027-12-08"]
+  cbc_tw: ["2026-12-17", "2027-03-18", "2027-06-17", "2027-09-16", "2027-12-16"]   # 推估，待核對
+
+notify:
+  enabled: false     # 計畫第 6 節待確認：是否接推播。目前只產報表。

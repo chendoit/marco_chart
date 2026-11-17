@@ -18,7 +18,8 @@ def episodes(mask: pd.Series, gap=10):
 def main():
     R = load_rules(); d = load_daily()
     sg = compute_surge(d, R)
-    sg = sg.join(d[["usdtwd", "dxy_d", "nasdaq_d", "sox_d", "usdjpy_d"]])
+    ny = d[["dxy_d", "nasdaq_d", "sox_d"]].shift(1)    # 與 compute_surge 一致：台北 t 日只看到紐約 t-1 收盤
+    sg = sg.join(d[["usdtwd", "usdjpy_d"]]).join(ny)
     sg.to_csv(MD / "surge_daily.csv", encoding="utf-8-sig", index_label="date")
     lp = np.log(d["usdtwd"])
     fwd20 = (lp.shift(-20) - lp) * 100                 # 負＝台幣升

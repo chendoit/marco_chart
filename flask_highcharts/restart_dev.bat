@@ -8,9 +8,9 @@ timeout /t 2 /nobreak >nul
 
 echo === Starting dev Flask ===
 cd /d "%~dp0"
-set FLASK_ENV=development
-start "" /min "..\venv\Scripts\python.exe" main.py
-timeout /t 3 /nobreak >nul
+set "WORK_DIR=%CD%"
+powershell -NoProfile -Command "$q=[char]34; $cmd='cmd.exe /c '+$q+'set FLASK_ENV=development&& set PYTHONUTF8=1&& ..\venv\Scripts\python.exe main.py'+$q; $s=New-CimInstance -CimClass (Get-CimClass Win32_ProcessStartup) -Property @{ShowWindow=[uint16]7} -ClientOnly; $r=Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine=$cmd; CurrentDirectory=$env:WORK_DIR; ProcessStartupInformation=$s}; if ($r.ReturnValue -ne 0) { exit $r.ReturnValue }"
+ping -n 4 127.0.0.1 >nul
 
 echo === Verifying ===
 curl.exe -s -o nul -w "HTTP %%{http_code}" http://localhost:6002/

@@ -1,0 +1,15 @@
+series,name_zh,unit,frequency,source_org,source_url,method,first_date,last_date,publish_note
+comex_cu_front_d,COMEX 銅期貨連續（近月）,USD/lb,日,Yahoo Finance,https://query1.finance.yahoo.com/v8/finance/chart/HG=F,Yahoo Finance chart v8 API,2015-01-02,2026-12-04,交易日收盤後；Yahoo 為第三方彙整，非交易所官方公布
+comex_cu_hgh27_d,COMEX 銅期貨 2027 年 3 月合約,USD/lb,日,Yahoo Finance,https://query1.finance.yahoo.com/v8/finance/chart/HGH27.CMX,Yahoo Finance chart v8 API,2021-12-30,2026-12-04,交易日收盤後；Yahoo 為第三方彙整，非交易所官方公布
+comex_cu_hgk27_d,COMEX 銅期貨 2027 年 5 月合約,USD/lb,日,Yahoo Finance,https://query1.finance.yahoo.com/v8/finance/chart/HGK27.CMX,Yahoo Finance chart v8 API,2022-02-25,2026-12-04,交易日收盤後；Yahoo 為第三方彙整，非交易所官方公布
+comex_cu_hgn27_d,COMEX 銅期貨 2027 年 7 月合約,USD/lb,日,Yahoo Finance,https://query1.finance.yahoo.com/v8/finance/chart/HGN27.CMX,Yahoo Finance chart v8 API,2022-04-27,2026-12-04,交易日收盤後；Yahoo 為第三方彙整，非交易所官方公布
+comex_cu_hgz26_d,COMEX 銅期貨 2026 年 12 月合約,USD/lb,日,Yahoo Finance,https://query1.finance.yahoo.com/v8/finance/chart/HGZ26.CMX,Yahoo Finance chart v8 API,2021-09-28,2026-12-04,交易日收盤後；Yahoo 為第三方彙整，非交易所官方公布
+comex_cu_hgz27_d,COMEX 銅期貨 2027 年 12 月合約,USD/lb,日,Yahoo Finance,https://query1.finance.yahoo.com/v8/finance/chart/HGZ27.CMX,Yahoo Finance chart v8 API,2022-09-28,2026-12-04,交易日收盤後；Yahoo 為第三方彙整，非交易所官方公布
+comex_cu_term_spread_d,COMEX 銅近月減遠月價差（HGZ26 − HGZ27）,USD/lb,日,衍生,,衍生,2022-09-28,2026-12-04,由同日來源數列計算，公布時間取決於來源
+comex_lme_spread_d,COMEX–LME 銅價差（COMEX 連續 × 2204.62 − LME 現貨）,USD/t,日,衍生,,衍生,2015-01-02,2026-12-04,由同日來源數列計算，公布時間取決於來源
+gold_fut_d,COMEX 黃金期貨連續,USD/oz,日,Yahoo Finance,https://query1.finance.yahoo.com/v8/finance/chart/GC=F,Yahoo Finance chart v8 API,2015-01-02,2026-12-04,交易日收盤後；Yahoo 為第三方彙整，非交易所官方公布
+gold_silver_ratio_d,金銀比（黃金期貨 ÷ 白銀期貨）,ratio,日,衍生,,衍生,2015-01-02,2026-12-04,由同日來源數列計算，公布時間取決於來源
+lme_cu_3m_d,LME 銅 3 個月期貨,USD/t,日,Westmetall (LME 結算價),https://www.westmetall.com/en/markdaten.php,網頁表格解析,2015-01-02,2026-12-04,每交易日；同上
+lme_cu_cash_d,LME 銅現貨結算價,USD/t,日,Westmetall (LME 結算價),https://www.westmetall.com/en/markdaten.php,網頁表格解析,2015-01-02,2026-12-04,每交易日；Westmetall 彙整，延遲通常為當日或次一交易日（未逐一驗證）
+silver_fut_d,COMEX 白銀期貨連續,USD/oz,日,Yahoo Finance,https://query1.finance.yahoo.com/v8/finance/chart/SI=F,Yahoo Finance chart v8 API,2015-01-02,2026-12-04,交易日收盤後；Yahoo 為第三方彙整，非交易所官方公布
+sox_d,費城半導體指數,index,日,Yahoo Finance,https://query1.finance.yahoo.com/v8/finance/chart/^SOX,Yahoo Finance chart v8 API,2015-01-02,2026-12-04,交易日收盤後；Yahoo 為第三方彙整，非交易所官方公布

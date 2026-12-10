@@ -1,0 +1,3 @@
+取得數列：lme_cu_cash_d、lme_cu_3m_d、comex_cu_front_d、comex_cu_hgz26_d/hgh27_d/hgk27_d/hgn27_d/hgz27_d、sox_d、gold_fut_d、silver_fut_d，衍生 comex_cu_term_spread_d、comex_lme_spread_d、gold_silver_ratio_d（共 14 個數列）。
+總列數 30,583，主鍵無重複；多數日頻數列起於 2015-01-02，最新為 2026-12-04（12-07 盤中 bar 已排除）。
+缺口：遠月合約僅存續期間（最早 2021-09-28），價差序列自 2022-09-28 起；HGZ26 接近到期且量低；LME 來源為 Westmetall、COMEX 等為 Yahoo 第三方彙整，LME/COMEX 收盤時間不同。

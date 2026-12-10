@@ -1,0 +1,3 @@
+取得 CFTC COMEX 銅 #1 (085692) 的 COT 數列共 15 條（含 3 條衍生），series_r4.csv 共 16,150 列，Disaggregated 起 2006-06-13、Legacy 起 2006-01-03，皆迄 2026-12-01。
+抽 3 筆與 CFTC 即時 API 核對一致，fetch.py 重跑結果位元組相同，無重複主鍵、無缺週。
+缺口：任務原文的 prod_merc_*_all、m_money_positions_spread_all 欄位在 API 不存在，改用實際欄位（見 report.md）；假日週日期為週一或週三，未調整。

@@ -1,0 +1,3 @@
+整合完成：series_r5.csv 共 7,730 列、10 個數列（新增 cn_re_invest_ytd_yoy_m、cn_fai_ytd_amt_m、u3o8_spot_cameco_m、u3o8_lt_cameco_m；cn_pmi_mfg_m 補至 2008-01 並修正 2025-04 為 49.0）；events_r5.csv 13 筆（TC/RC 年度 Benchmark 2016–2026 與 CSPT 2025Q1–Q2）。
+缺口：TC/RC 現貨指數與 2026 年季度指導、中國保稅區銅庫存、精煉銅 2026-03 起與 2025-02 以前、房地產 2020 年以前、U3O8 Cameco 使用條款未檢查。
+檢查：主鍵無重複、排序正確、重跑輸出與首次完全相同（cmp 一致）、既有列未遺失、隨機抽樣 15 筆（5 組各 3 筆）加 1 筆既有數列全數與來源快取相符。

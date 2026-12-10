@@ -1,0 +1,12 @@
+series,name_zh,unit,frequency,source_org,source_url,method,first_date,last_date,publish_note
+cboe_cor1m,COR1M 1個月隱含相關性指數,index_pts,daily,Cboe Global Markets,https://cdn-api.cboe.com/api/global/delayed_quotes/charts/historical/_COR1M.json,CBOE CDN JSON,2006-01-03,2026-12-07,CBOE 日頻，資料日期為交易日；CDN 歷史檔收盤後更新，延遲見 report.md。
+cboe_dspx,DSPX 官方離散度指數,index_pts,daily,Cboe Global Markets,https://cdn-api.cboe.com/api/global/delayed_quotes/charts/historical/_DSPX.json,CBOE CDN JSON,2014-06-19,2026-12-07,CBOE 日頻，資料日期為交易日；本次實測 CDN 最新列與檔案時戳見 report.md。
+cboe_skew,CBOE SKEW 偏度指數,index_pts,daily,Cboe Global Markets,https://cdn-api.cboe.com/api/global/delayed_quotes/charts/historical/_SKEW.json,CBOE CDN JSON,1990-01-02,2026-12-07,CBOE 日頻，資料日期為交易日；CDN 歷史檔收盤後更新，延遲見 report.md。
+cboe_vix,30天基準 VIX,index_pts,daily,Cboe Global Markets,https://cdn-api.cboe.com/api/global/delayed_quotes/charts/historical/_VIX.json,CBOE CDN JSON,1990-01-02,2026-12-07,CBOE 日頻，資料日期為交易日；CDN 歷史檔收盤後更新，延遲見 report.md。
+cboe_vix3m,3個月 VIX3M（舊稱 VXV）,index_pts,daily,Cboe Global Markets,https://cdn-api.cboe.com/api/global/delayed_quotes/charts/historical/_VIX3M.json,CBOE CDN JSON,2009-09-18,2026-12-07,CBOE 日頻，資料日期為交易日；CDN 歷史檔收盤後更新，延遲見 report.md。
+cboe_vix9d,9天超短端 VIX9D,index_pts,daily,Cboe Global Markets,https://cdn-api.cboe.com/api/global/delayed_quotes/charts/historical/_VIX9D.json,CBOE CDN JSON,2011-01-04,2026-12-07,CBOE 日頻，資料日期為交易日；CDN 歷史檔收盤後更新，延遲見 report.md。
+cboe_vix9d_vix_ratio,VIX9D / VIX 短端爆發斜率,ratio,daily,本專案計算（cboe_vix9d / cboe_vix）,,衍生,2011-01-04,2026-12-07,由同交易日的兩個基礎數列相除得出，無獨立公布時間。
+cboe_vix_vix3m_ratio,VIX / VIX3M 期限結構倒掛比率,ratio,daily,本專案計算（cboe_vix / cboe_vix3m）,,衍生,2009-09-18,2026-12-07,由同交易日的兩個基礎數列相除得出，無獨立公布時間。
+cboe_vixeq,VIXEQ 個股波動率指數,index_pts,daily,Cboe Global Markets,https://cdn-api.cboe.com/api/global/delayed_quotes/charts/historical/_VIXEQ.json,CBOE CDN JSON,2014-06-19,2026-12-07,CBOE 日頻，資料日期為交易日；本次實測 CDN 最新列與檔案時戳見 report.md。
+cboe_vixeq_vix_ratio,VIXEQ / VIX 比值,ratio,daily,本專案計算（cboe_vixeq / cboe_vix）,,衍生,2014-06-19,2026-12-07,由同交易日的兩個基礎數列相除得出，無獨立公布時間。
+cboe_vvix,VVIX 波動率的波動率,index_pts,daily,Cboe Global Markets,https://cdn-api.cboe.com/api/global/delayed_quotes/charts/historical/_VVIX.json,CBOE CDN JSON,2006-03-06,2026-12-07,CBOE 日頻，資料日期為交易日；CDN 歷史檔收盤後更新，延遲見 report.md。

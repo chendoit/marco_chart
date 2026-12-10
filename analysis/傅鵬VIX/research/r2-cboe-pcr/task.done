@@ -1,0 +1,3 @@
+取得數列：cboe_pcr_equity、cboe_pcr_total、cboe_pcr_index（CBOE 官方；2006-11-01 ~ 2026-12-07）。
+總列數：15,168（每條 5,056 列），主鍵無重複；Total 與 data/series_1650.pkl 在 1,803 個重疊日逐日一致。
+缺口：2019-10-07 起 68 個美股休市平日無值（頁面 optionsData 為 null，不填）；完整全歷史收尾重跑因記憶體不足中止，已以 --start 2026-11-01 重跑驗證可重跑性。

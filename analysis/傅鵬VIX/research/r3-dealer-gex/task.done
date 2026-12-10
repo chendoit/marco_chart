@@ -1,0 +1,1 @@
+取得 14 個數列：sm_spx_gex、sm_spx_dix（SqueezeMetrics DIX.csv，2011 起）、lieta_spx_* 共 10 條（gex_analysis.db，2024-08 起）、lieta_eod_spx_* 共 4 條（goldmine impulse/eod_metrics.db gex_screener，2026-07-16 起）。總列數 12,982，主鍵無重複，重跑結果一致。缺口：SpotGamma、LSEG、Net Delta Flow 無免費可程式化歷史序列（僅替代口徑）；lieta 0DTE 缺 9 天、eod 2026-10-26 標記 stale、lieta 淨 Gamma 單位未確認。詳見 report.md。

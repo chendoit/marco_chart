@@ -1,0 +1,4 @@
+series,name_zh,unit,frequency,source_org,source_url,method,first_date,last_date,publish_note
+kr_cpi_yoy_m,韓國消費者物價指數(CPI)年增率,%,M,BIS (republishing KOSTAT),https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.KR.771?format=csv,統計資料庫 API (CSV),1966-01-01,2026-09-01,每月月初公布上月數據，延遲約1個月
+kr_policy_rate_d,韓國央行基準利率(日頻),%,D,BIS (republishing Bank of Korea),https://stats.bis.org/api/v1/data/WS_CBPOL/D.KR?format=csv,統計資料庫 API (CSV),1999-05-06,2026-11-02,韓國央行貨幣政策會議決定日生效，BIS每日更新，延遲約1-2週
+kr_usdkrw_d,韓元兌美元匯率(日頻),KRW/USD,D,FRED (Federal Reserve Board H.10),https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXKOUS,統計資料庫 CSV,1981-04-13,2026-11-06,每個營業日更新，延遲約1週

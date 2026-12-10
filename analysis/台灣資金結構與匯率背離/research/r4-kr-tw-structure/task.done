@@ -1,0 +1,3 @@
+已取得 3 個韓國時間序列（kr_cpi_yoy_m、kr_policy_rate_d、kr_usdkrw_d）與 20 筆事件型資料（events_r4.csv）。
+series_r4.csv 總計 18,977 列，皆來自 BIS 與 FRED 公開 API/CSV，並已完成可重跑、可增量的 fetch.py 與指標可行性報告。
+缺口：韓國 KTB 發行結構與 30Y 殖利率、台灣政府負債佔 GDP、央行盈餘繳庫、台電與中油季損益因來源為動態網頁或 PDF/ODF，尚未納入自動化抓取。

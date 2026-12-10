@@ -1,0 +1,15 @@
+﻿series,name_zh,unit,frequency,source_org,source_url,method,first_date,last_date,publish_note
+twse_insti_foreign_ex_dealer_net_twd,上市三大法人買賣超-外資及陸資(不含外資自營商),元,日,臺灣證券交易所,https://www.twse.com.tw/rwd/zh/fund/BFI82U,API JSON,2015-01-05,2026-11-13,每個交易日盤後約 15:00-16:00 公布當日資料
+twse_insti_trust_net_twd,上市三大法人買賣超-投信,元,日,臺灣證券交易所,https://www.twse.com.tw/rwd/zh/fund/BFI82U,API JSON,2015-01-05,2026-11-13,每個交易日盤後約 15:00-16:00 公布當日資料
+twse_insti_dealer_net_twd,上市三大法人買賣超-自營商(自行買賣+避險),元,日,臺灣證券交易所,https://www.twse.com.tw/rwd/zh/fund/BFI82U,API JSON,2015-01-05,2026-11-13,每個交易日盤後約 15:00-16:00 公布當日資料
+twse_insti_total_net_twd,上市三大法人買賣超-合計,元,日,臺灣證券交易所,https://www.twse.com.tw/rwd/zh/fund/BFI82U,API JSON,2015-01-05,2026-11-13,每個交易日盤後約 15:00-16:00 公布當日資料
+tpex_insti_foreign_ex_dealer_net_twd,上櫃三大法人買賣超-外資及陸資(不含自營商),元,日,證券櫃檯買賣中心,https://www.tpex.org.tw/www/zh-tw/insti/summary,API JSON,2018-01-15,2026-11-13,每個交易日盤後約 15:00-16:00 公布當日資料
+tpex_insti_trust_net_twd,上櫃三大法人買賣超-投信,元,日,證券櫃檯買賣中心,https://www.tpex.org.tw/www/zh-tw/insti/summary,API JSON,2017-01-03,2026-11-13,每個交易日盤後約 15:00-16:00 公布當日資料
+tpex_insti_dealer_net_twd,上櫃三大法人買賣超-自營商合計,元,日,證券櫃檯買賣中心,https://www.tpex.org.tw/www/zh-tw/insti/summary,API JSON,2018-01-15,2026-11-13,每個交易日盤後約 15:00-16:00 公布當日資料
+tpex_insti_total_net_twd,上櫃三大法人買賣超-三大法人合計,元,日,證券櫃檯買賣中心,https://www.tpex.org.tw/www/zh-tw/insti/summary,API JSON,2018-01-15,2026-11-13,每個交易日盤後約 15:00-16:00 公布當日資料
+twse_margin_purchase_balance_lots,集中市場融資餘額(張),張,日,臺灣證券交易所,https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN,API JSON,2015-01-05,2026-11-13,每個交易日盤後約 21:00 前公布當日資料
+twse_margin_purchase_balance_k_twd,集中市場融資金額餘額(仟元),仟元,日,臺灣證券交易所,https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN,API JSON,2015-01-05,2026-11-13,每個交易日盤後約 21:00 前公布當日資料
+twse_short_sale_balance_lots,集中市場融券餘額(張),張,日,臺灣證券交易所,https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN,API JSON,2015-01-05,2026-11-13,每個交易日盤後約 21:00 前公布當日資料
+tpex_margin_purchase_balance_lots,上櫃市場融資餘額(張),張,日,證券櫃檯買賣中心,https://www.tpex.org.tw/www/zh-tw/margin/balance,API JSON,2015-01-05,2026-11-13,每個交易日盤後約 21:00 前公布當日資料
+tpex_margin_purchase_balance_k_twd,上櫃市場融資金額餘額(仟元),仟元,日,證券櫃檯買賣中心,https://www.tpex.org.tw/www/zh-tw/margin/balance,API JSON,2015-01-05,2026-11-13,每個交易日盤後約 21:00 前公布當日資料
+tpex_short_sale_balance_lots,上櫃市場融券餘額(張),張,日,證券櫃檯買賣中心,https://www.tpex.org.tw/www/zh-tw/margin/balance,API JSON,2015-01-05,2026-11-13,每個交易日盤後約 21:00 前公布當日資料

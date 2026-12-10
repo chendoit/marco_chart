@@ -1,0 +1,21 @@
+date,event,detail,source_url
+2022-09-23,kr_nps_fx_swap_init,BOK and NPS establish USD 10B FX swap line (initial),https://www.bok.or.kr
+2023-04-13,kr_nps_fx_swap_expand,BOK and NPS expand FX swap limit from USD 10B to USD 35B,https://www.bok.or.kr
+2024-06-21,kr_nps_fx_swap_expand,MOEF and BOK expand NPS FX swap limit from USD 35B to USD 50B,https://english.moef.go.kr
+2024-12-19,kr_nps_fx_swap_expand,MOEF and BOK expand NPS FX swap limit from USD 50B to USD 65B (through end-2025),https://www.bok.or.kr
+2025-12-15,kr_nps_fx_swap_extend,BOK and NPS extend USD 65B FX swap agreement through end-2026,https://www.bok.or.kr
+2024-10-08,kr_wgbi_inclusion_announced,FTSE Russell announces South Korea Market Accessibility Level upgrade to Level 2 and inclusion in WGBI (initially scheduled Nov 2025 quarterly),https://www.lseg.com/en/ftse-russell
+2025-04-08,kr_wgbi_schedule_revised,FTSE Russell revises WGBI inclusion schedule: start postponed to Apr 2026 with 8 equal monthly tranches (1/8 per month) completing Nov 2026; estimated weight ~2.05%,https://www.lseg.com/en/ftse-russell
+2026-04-01,kr_wgbi_tranche_1,WGBI inclusion Tranche 1 of 8 (1/8 of eligible KTB weight),https://www.lseg.com/en/ftse-russell
+2026-05-01,kr_wgbi_tranche_2,WGBI inclusion Tranche 2 of 8 (2/8 of eligible KTB weight),https://www.lseg.com/en/ftse-russell
+2026-06-01,kr_wgbi_tranche_3,WGBI inclusion Tranche 3 of 8 (3/8 of eligible KTB weight),https://www.lseg.com/en/ftse-russell
+2026-07-01,kr_wgbi_tranche_4,WGBI inclusion Tranche 4 of 8 (4/8 of eligible KTB weight),https://www.lseg.com/en/ftse-russell
+2026-08-01,kr_wgbi_tranche_5,WGBI inclusion Tranche 5 of 8 (5/8 of eligible KTB weight),https://www.lseg.com/en/ftse-russell
+2026-09-01,kr_wgbi_tranche_6,WGBI inclusion Tranche 6 of 8 (6/8 of eligible KTB weight),https://www.lseg.com/en/ftse-russell
+2026-10-01,kr_wgbi_tranche_7,WGBI inclusion Tranche 7 of 8 (7/8 of eligible KTB weight),https://www.lseg.com/en/ftse-russell
+2026-11-01,kr_wgbi_tranche_8,WGBI inclusion Tranche 8 of 8 (8/8 full inclusion),https://www.lseg.com/en/ftse-russell
+2023-03-24,tw_taipower_special_budget,疫後特別預算編列新台幣500億元補助台電穩定物價吸收民生用電成本,https://www.ly.gov.tw
+2024-05-02,tw_taipower_supplementary_budget,行政院會通過113年度中央政府總預算追加預算案編列新台幣1000億元撥補台電,https://www.ey.gov.tw
+2025-01-21,tw_taipower_budget_cut,立法院三讀114年度中央政府總預算案全數刪減撥補台電新台幣1000億元預算,https://www.ly.gov.tw
+2026-09-10,tw_taipower_supplementary_budget,行政院通過115年度中央政府總預算追加預算案編列新台幣711億元撥補台電（對應3至8月吸收天然氣成本），送立法院審查,https://www.ey.gov.tw
+2026-09-10,tw_cpc_capital_injection_and_subsidy,行政院通過115年度中央政府總預算追加預算案編列中油現金增資2338.34億元及營運補助1014.31億元，送立法院審查,https://www.moea.gov.tw

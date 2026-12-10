@@ -1,0 +1,19 @@
+series,name_zh,unit,frequency,source_org,source_url,method,first_date,last_date,publish_note
+usdtwd_close_cbc,新台幣兌美元銀行間收盤匯率,元,日,中央銀行,https://cpx.cbc.gov.tw/Range/RangeSelect?pxfilename=BP01D01.px,統計資料庫 API,1993-01-05,2026-10-30,每個營業日 16:00 後公布當日收盤價
+tw_cbc_fx_net_buy_usd_100m,央行買賣外匯淨額（買+/賣-）,億美元,季,中央銀行,https://www.cbc.gov.tw/tw/lp-6305-1.html,網頁表格解析,2025-07-01,2026-04-01,每季落後一季公布
+tw_cbc_ncd_balance_twd_m,央行定期存單（NCD）月底餘額,百萬元,月,中央銀行,https://cpx.cbc.gov.tw/Range/RangeSelect?pxfilename=EG60M01.px,統計資料庫 API,2000-01-01,2026-09-01,每月月底後約1個月公布
+tw_5banks_new_mortgage_rate,五大銀行新承做購屋貸款加權平均利率,%,月,中央銀行,https://cpx.cbc.gov.tw/Range/RangeSelect?pxfilename=EH45M01.px,統計資料庫 API,1997-01-01,2026-09-01,每月22日前後公布上月數據
+tw_all_banks_loan_balance_twd_m,全體銀行放款餘額（合計）,百萬元,月,中央銀行,https://cpx.cbc.gov.tw/Range/RangeSelect?pxfilename=EI85M01.px,統計資料庫 API,1997-01-01,2026-09-01,每月月底後約1個月公布
+tw_neer_bis_broad,台灣名目有效匯率指數（BIS Broad 64國）,指數(2020=100),月,BIS 國際清算銀行,https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/M.N.B.TW?startPeriod=2015-01&format=csv,BIS SDMX API CSV,2015-01-01,2026-09-01,每月中旬公布上月數據
+tw_ncd_364d_issue_amount_twd_100m,364天期央行定期存單標售發行總額,億元,不定期（每月標售）,中央銀行,https://www.cbc.gov.tw/tw/cp-1008-162772-42520-1.html,網頁表格解析,2026-06-04,2026-11-04,來源表列為發行日（交割日），通常為開標日後1個營業日
+tw_ncd_364d_weighted_avg_rate,364天期央行定期存單標售加權平均得標利率,%,不定期（每月標售）,中央銀行,https://www.cbc.gov.tw/tw/cp-1008-162772-42520-1.html,網頁表格解析,2026-06-04,2026-11-04,來源表列為發行日（交割日），通常為開標日後1個營業日
+tw_bot_loans_balance_mn_twd,臺灣銀行放款總額（月底餘額）,百萬元,月,金管會銀行局,"https://www.fsc.gov.tw/ch/home.jsp?id=134&parentpath=0,4&mcustomize=multimessage_view.jsp&dataserno=201202130001&aplistdn=ou=disclosure,ou=multisite,ou=chinese,ou=ap_root,o=fsc,c=tw&toolsflag=Y&dtable=Disclosure",Excel 解析,2023-01-01,2026-09-01,每月月底後約1個月公布上月數據
+tw_bot_loans_mom_change_mn_twd,臺灣銀行單月放款增加額（本月餘額減上月餘額）,百萬元,月,金管會銀行局（衍生計算）,"https://www.fsc.gov.tw/ch/home.jsp?id=134&parentpath=0,4&mcustomize=multimessage_view.jsp&dataserno=201202130001&aplistdn=ou=disclosure,ou=multisite,ou=chinese,ou=ap_root,o=fsc,c=tw&toolsflag=Y&dtable=Disclosure",衍生,2023-02-01,2026-09-01,由 tw_bot_loans_balance_mn_twd 本月減上月計算
+tw_gov10y_auction_high_yield_pct,10年期中央政府公債標售最高得標利率,%,不定期（依財政部發債計畫標售）,中央銀行／財政部國庫署,https://www.cbc.gov.tw/tw/lp-302-1.html,網頁新聞稿解析,2015-03-10,2026-10-20,每次開標日當日公布，date 填開標日
+tw_gov10y_auction_wavg_yield_pct,10年期中央政府公債標售得標加權平均利率,%,不定期（依財政部發債計畫標售）,中央銀行／財政部國庫署,https://www.cbc.gov.tw/tw/lp-302-1.html,網頁新聞稿解析,2015-03-10,2026-10-20,每次開標日當日公布，date 填開標日
+tw_gov10y_auction_coupon_pct,10年期中央政府公債票面利率,%,不定期（依財政部發債計畫標售）,中央銀行／財政部國庫署,https://www.cbc.gov.tw/tw/lp-302-1.html,網頁新聞稿解析,2015-03-10,2026-10-20,每次開標日當日公布，date 填開標日
+tw_gov10y_auction_bid_cover,10年期中央政府公債標售投標倍數,倍,不定期（依財政部發債計畫標售）,中央銀行／財政部國庫署,https://www.cbc.gov.tw/tw/lp-302-1.html,網頁新聞稿解析,2015-03-10,2026-10-20,每次開標日當日公布，date 填開標日
+tw_gov10y_auction_amount_bn,10年期中央政府公債實際發行額,億元,不定期（依財政部發債計畫標售）,中央銀行／財政部國庫署,https://www.cbc.gov.tw/tw/lp-302-1.html,網頁新聞稿解析,2015-03-10,2026-10-20,每次開標日當日公布，date 填開標日
+tw_ncd1y_auction_wavg_pct,364天期央行定期存單標售得標加權平均利率,%,不定期（每月標售）,中央銀行,https://www.cbc.gov.tw/tw/lp-1163-1.html,網頁新聞稿解析,2020-02-18,2026-11-03,每次開標日當日公布，date 填開標日
+tw_ncd1y_auction_amount_bn,364天期央行定期存單標售發行總額,億元,不定期（每月標售）,中央銀行,https://www.cbc.gov.tw/tw/lp-1163-1.html,網頁新聞稿解析,2020-02-18,2026-11-03,每次開標日當日公布，date 填開標日
+tw_ncd1y_auction_bid_cover,364天期央行定期存單標售投標倍數,倍,不定期（每月標售）,中央銀行,https://www.cbc.gov.tw/tw/lp-1163-1.html,網頁新聞稿解析,2020-02-18,2026-11-03,每次開標日當日公布，date 填開標日

@@ -1,0 +1,21 @@
+﻿series,name_zh,unit,frequency,source_org,source_url,method,first_date,last_date,publish_note
+tw_bop_current_account_usd_m,國際收支-經常帳餘額,百萬美元,Q,中央銀行,https://cpx.cbc.gov.tw/api/DataAPI/Get?FileName=BPP2Q01,統計資料庫 API,1984-01-01,2026-04-01,每季結束後約50天公布（約2、5、8、11月下旬）
+tw_bop_financial_account_usd_m,國際收支-金融帳淨流出(不含準備資產),百萬美元,Q,中央銀行,https://cpx.cbc.gov.tw/api/DataAPI/Get?FileName=BPP2Q01,統計資料庫 API,1984-01-01,2026-04-01,每季結束後約50天公布（約2、5、8、11月下旬）
+tw_bop_fdi_net_usd_m,國際收支-直接投資淨額(淨資產增加),百萬美元,Q,中央銀行,https://cpx.cbc.gov.tw/api/DataAPI/Get?FileName=BPP2Q01,統計資料庫 API,1984-01-01,2026-04-01,每季結束後約50天公布（約2、5、8、11月下旬）
+tw_bop_fdi_asset_usd_m,國際收支-居民對外直接投資(資產面),百萬美元,Q,中央銀行,https://cpx.cbc.gov.tw/api/DataAPI/Get?FileName=BPP2Q01,統計資料庫 API,1984-01-01,2026-04-01,每季結束後約50天公布（約2、5、8、11月下旬）
+tw_bop_fdi_liability_usd_m,國際收支-外資來台直接投資(負債面),百萬美元,Q,中央銀行,https://cpx.cbc.gov.tw/api/DataAPI/Get?FileName=BPP2Q01,統計資料庫 API,1984-01-01,2026-04-01,每季結束後約50天公布（約2、5、8、11月下旬）
+tw_bop_other_inv_net_usd_m,國際收支-其他投資淨額,百萬美元,Q,中央銀行,https://cpx.cbc.gov.tw/api/DataAPI/Get?FileName=BPP2Q01,統計資料庫 API,1984-01-01,2026-04-01,每季結束後約50天公布（約2、5、8、11月下旬）
+tw_bop_other_inv_asset_usd_m,國際收支-其他投資資產,百萬美元,Q,中央銀行,https://cpx.cbc.gov.tw/api/DataAPI/Get?FileName=BPP2Q01,統計資料庫 API,1984-01-01,2026-04-01,每季結束後約50天公布（約2、5、8、11月下旬）
+tw_bop_other_inv_liability_usd_m,國際收支-其他投資負債,百萬美元,Q,中央銀行,https://cpx.cbc.gov.tw/api/DataAPI/Get?FileName=BPP2Q01,統計資料庫 API,1984-01-01,2026-04-01,每季結束後約50天公布（約2、5、8、11月下旬）
+tw_bop_trade_credit_net_usd_m,國際收支-其他投資-貿易信用及預收款淨額,百萬美元,Q,中央銀行,https://cpx.cbc.gov.tw/api/DataAPI/Get?FileName=BPP2Q01,統計資料庫 API,1984-01-01,2026-04-01,每季結束後約50天公布（約2、5、8、11月下旬）
+tw_bop_trade_credit_private_net_usd_m,國際收支-其他投資-民間部門貿易授信淨額,百萬美元,Q,中央銀行,https://cpx.cbc.gov.tw/api/DataAPI/Get?FileName=BPP2Q01,統計資料庫 API,1984-01-01,2026-04-01,每季結束後約50天公布（約2、5、8、11月下旬）
+tw_bop_trade_credit_private_asset_usd_m,國際收支-其他投資-民間部門貿易授信資產,百萬美元,Q,中央銀行,https://cpx.cbc.gov.tw/api/DataAPI/Get?FileName=BPP2Q01,統計資料庫 API,1984-01-01,2026-04-01,每季結束後約50天公布（約2、5、8、11月下旬）
+tw_bop_trade_credit_private_liability_usd_m,國際收支-其他投資-民間部門貿易授信負債,百萬美元,Q,中央銀行,https://cpx.cbc.gov.tw/api/DataAPI/Get?FileName=BPP2Q01,統計資料庫 API,1984-01-01,2026-04-01,每季結束後約50天公布（約2、5、8、11月下旬）
+tw_exports_usd_m,海關出口總值(美元計價-月),百萬美元,M,財政部統計處,https://service.mof.gov.tw/public/Data/statistic/trade/news/11510/%E8%A1%A81.xlsx,Excel 統計表解析,2025-10-01,2026-10-01,每月7日左右公布上月初步統計
+tw_imports_usd_m,海關進口總值(美元計價-月),百萬美元,M,財政部統計處,https://service.mof.gov.tw/public/Data/statistic/trade/news/11510/%E8%A1%A81.xlsx,Excel 統計表解析,2025-10-01,2026-10-01,每月7日左右公布上月初步統計
+tw_exports_annual_usd_m,海關出口總值(美元計價-年),百萬美元,Y,財政部統計處,https://service.mof.gov.tw/public/Data/statistic/trade/news/11510/%E8%A1%A81.xlsx,Excel 統計表解析,2016-01-01,2025-01-01,每月7日左右公布上月初步統計
+tw_imports_annual_usd_m,海關進口總值(美元計價-年),百萬美元,Y,財政部統計處,https://service.mof.gov.tw/public/Data/statistic/trade/news/11510/%E8%A1%A81.xlsx,Excel 統計表解析,2016-01-01,2025-01-01,每月7日左右公布上月初步統計
+tw_approved_outbound_inv_cases,核備對外投資件數(年),件,Y,經濟部投資審議司,https://www.moea.gov.tw/Mns/DIR/bulletin/wHandBulletin_File.ashx?file_id=58347&all=1,Excel 統計月報解析,1952-01-01,2025-01-01,每月20日左右公布上月統計月報
+tw_approved_outbound_inv_usd_k,核備對外投資金額(年),千美元,Y,經濟部投資審議司,https://www.moea.gov.tw/Mns/DIR/bulletin/wHandBulletin_File.ashx?file_id=58347&all=1,Excel 統計月報解析,1952-01-01,2025-01-01,每月20日左右公布上月統計月報
+tw_approved_china_inv_cases,核准對中國大陸投資件數(年),件,Y,經濟部投資審議司,https://www.moea.gov.tw/Mns/DIR/bulletin/wHandBulletin_File.ashx?file_id=58347&all=1,Excel 統計月報解析,1991-01-01,2025-01-01,每月20日左右公布上月統計月報
+tw_approved_china_inv_usd_k,核准對中國大陸投資金額(年),千美元,Y,經濟部投資審議司,https://www.moea.gov.tw/Mns/DIR/bulletin/wHandBulletin_File.ashx?file_id=58347&all=1,Excel 統計月報解析,1991-01-01,2025-01-01,每月20日左右公布上月統計月報
